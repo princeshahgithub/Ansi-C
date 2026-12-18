@@ -18,7 +18,7 @@ void print_header() {
 }
 
 void print_item(const struct Item *item, int index) {
-    printf("%d. %-15s | Qty: %-3d | Price: $%-7.2f\n", 
+    printf("%d. %-15s | Qty: %-3d | Price: $%-7.2f\n",
            index + 1, item->name, item->quantity, item->unit_price);
 }
 
@@ -53,11 +53,20 @@ int main() {
                     break;
                 }
                 printf("Enter item label: ");
-                scanf("%31s", inventory[current_count].name);
+                if (scanf("%31s", inventory[current_count].name) != 1) {
+                    printf("Invalid input.\n");
+                    break;
+                }
                 printf("Enter stock quantity: ");
-                scanf("%d", &inventory[current_count].quantity);
+                if (scanf("%d", &inventory[current_count].quantity) != 1) {
+                    printf("Invalid input.\n");
+                    break;
+                }
                 printf("Enter unit price: ");
-                scanf("%lf", &inventory[current_count].unit_price);
+                if (scanf("%lf", &inventory[current_count].unit_price) != 1) {
+                    printf("Invalid input.\n");
+                    break;
+                }
                 current_count++;
                 printf("Asset successfully committed to registry.\n");
                 break;

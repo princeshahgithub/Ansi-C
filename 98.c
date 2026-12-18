@@ -16,10 +16,14 @@ void play_game(void) {
 
     while (attempts < max_attempts) {
         printf("\nEnter your guess: ");
-        
+
         if (scanf("%d", &player_guess) != 1) {
+            if (feof(stdin)) {
+                return;
+            }
             printf("Invalid input! Please enter a valid number.\n");
-            while (getchar() != '\n'); 
+            for (int ch; (ch = getchar()) != '\n' && ch != EOF; ) {
+            }
             continue;
         }
 
@@ -60,10 +64,10 @@ int main(void) {
         play_game();
 
         printf("\nWould you like to play again? (y/n): ");
-        
-        while (getchar() != '\n');
-        
-        if (scanf("%c", &choice) != 1) {
+
+        for (int ch; (ch = getchar()) != '\n' && ch != EOF; ) {
+            }
+            if (scanf("%c", &choice) != 1) {
             choice = 'n';
         }
 
@@ -77,36 +81,5 @@ int main(void) {
     printf("\nThank you for playing! Goodbye.\n");
     return 0;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 

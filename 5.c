@@ -1,6 +1,4 @@
-//  ARITHMETIC OPERATORS ON INT DATATYPE
-//  Arithmetic operators are used to perform mathematical operations on numbers.
-//  They are used to add, subtract, multiply, and divide numbers.
+
 
 
 #include <stdio.h>

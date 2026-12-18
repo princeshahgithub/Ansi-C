@@ -36,7 +36,10 @@ int main() {
 
     for (int i = 0; i < MAX_STUDENTS; i++) {
         printf("Student %d: ", i + 1);
-        scanf("%d", &scores[i]);
+        if (scanf("%d", &scores[i]) != 1) {
+            printf("Invalid input.\n");
+            return 1;
+        }
     }
 
     float avg = calculateAverage(scores, MAX_STUDENTS);

@@ -20,7 +20,9 @@ void addTask(char list[MAX_TASKS][TASK_LEN], int *count) {
     }
     printf("Enter the new task description: ");
     getchar();
-    fgets(list[*count], TASK_LEN, stdin);
+    if (fgets(list[*count], TASK_LEN, stdin) == NULL) {
+        return;
+    }
     list[*count][strcspn(list[*count], "\n")] = '\0';
     (*count)++;
     printf("[Success] Task added successfully.\n");

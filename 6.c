@@ -1,6 +1,3 @@
-//  ARITHMETIC OPERATORS ON FLOAT DATATYPE
-//  Arithmetic operators are used to perform mathematical operations on numbers.
-//  They are used to add, subtract, multiply, and divide numbers.
 
 
 
@@ -17,6 +14,5 @@ int main()
     return 0;
 
 }
-
 
 

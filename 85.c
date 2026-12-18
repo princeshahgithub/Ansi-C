@@ -26,7 +26,9 @@ void add_task() {
     char task[TASK_LEN];
     printf("\nEnter task details: ");
     getchar();
-    fgets(task, sizeof(task), stdin);
+    if (fgets(task, sizeof(task), stdin) == NULL) {
+        return;
+    }
     FILE *f = fopen(FILE_NAME, "a");
     if (f) {
         fputs(task, f);

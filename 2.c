@@ -1,4 +1,4 @@
-// THE SIGN BY WHICH WE CULD WRITE TEXT INTO THE NEXT LINE
+
 
 #include <stdio.h>
 

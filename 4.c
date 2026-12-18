@@ -1,4 +1,4 @@
-//      DECLARATION OF VARIABLE
+
 
 #include<stdio.h>
 

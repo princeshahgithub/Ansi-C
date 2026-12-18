@@ -43,11 +43,20 @@ int main() {
                     break;
                 }
                 printf("Enter Student ID: ");
-                scanf("%d", &students[count].id);
+                if (scanf("%d", &students[count].id) != 1) {
+                    printf("Invalid input.\n");
+                    break;
+                }
                 printf("Enter Student Name: ");
-                scanf(" %[^\n]", students[count].name);
+                if (scanf(" %49[^\n]", students[count].name) != 1) {
+                    printf("Invalid input.\n");
+                    break;
+                }
                 printf("Enter Student GPA: ");
-                scanf("%f", &students[count].gpa);
+                if (scanf("%f", &students[count].gpa) != 1) {
+                    printf("Invalid input.\n");
+                    break;
+                }
                 count++;
                 printf("Student added successfully!\n");
                 break;
@@ -59,7 +68,7 @@ int main() {
                 }
                 printf("\n--- Student Records ---\n");
                 for (int i = 0; i < count; i++) {
-                    printf("ID: %d | Name: %s | GPA: %.2f\n", 
+                    printf("ID: %d | Name: %s | GPA: %.2f\n",
                            students[i].id, students[i].name, students[i].gpa);
                 }
                 break;
@@ -75,7 +84,7 @@ int main() {
                         topIdx = i;
                     }
                 }
-                printf("\nTop Student: %s (ID: %d) with GPA: %.2f\n", 
+                printf("\nTop Student: %s (ID: %d) with GPA: %.2f\n",
                        students[topIdx].name, students[topIdx].id, students[topIdx].gpa);
                 break;
 

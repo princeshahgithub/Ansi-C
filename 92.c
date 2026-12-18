@@ -47,11 +47,20 @@ int main() {
                     break;
                 }
                 printf("Enter ID: ");
-                scanf("%d", &db[count].id);
+                if (scanf("%d", &db[count].id) != 1) {
+                    printf("Invalid input.\n");
+                    break;
+                }
                 printf("Enter Name: ");
-                scanf(" %49[^\n]", db[count].name);
+                if (scanf(" %49[^\n]", db[count].name) != 1) {
+                    printf("Invalid input.\n");
+                    break;
+                }
                 printf("Enter GPA: ");
-                scanf("%f", &db[count].gpa);
+                if (scanf("%f", &db[count].gpa) != 1) {
+                    printf("Invalid input.\n");
+                    break;
+                }
                 count++;
                 printf("Student added successfully.\n");
                 break;
@@ -69,7 +78,10 @@ int main() {
 
             case 3:
                 printf("Enter ID to search: ");
-                scanf("%d", &search_id);
+                if (scanf("%d", &search_id) != 1) {
+                    printf("Invalid input.\n");
+                    break;
+                }
                 found = 0;
                 for (int i = 0; i < count; i++) {
                     if (db[i].id == search_id) {

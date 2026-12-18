@@ -18,9 +18,13 @@ int get_guess(int attempt) {
     int guess;
     printf("[Attempt %d/%d] Enter your guess: ", attempt, MAX_ATTEMPTS);
     if (scanf("%d", &guess) != 1) {
+        if (feof(stdin)) {
+            return -2;
+        }
         printf("Invalid input! Please enter an integer.\n");
-        while (getchar() != '\n');
-        return -1;
+        for (int ch; (ch = getchar()) != '\n' && ch != EOF; ) {
+            }
+            return -1;
     }
     return guess;
 }
@@ -36,7 +40,10 @@ void play_game() {
 
     while (attempts < MAX_ATTEMPTS) {
         guess = get_guess(attempts + 1);
-        
+
+        if (guess == -2) {
+            return;
+        }
         if (guess == -1) {
             continue;
         }

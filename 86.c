@@ -34,12 +34,12 @@ int main(void) {
         show_tasks(tasks, task_count);
         printf("\nOptions:\n1. Add Task\n2. Toggle Complete\n3. Exit\n");
         printf("Enter choice (1-3): ");
-        
+
         if (scanf("%d", &choice) != 1) {
             printf("Invalid input. Exiting.\n");
             break;
         }
-        getchar(); 
+        getchar();
 
         if (choice == 1) {
             if (task_count >= MAX_TASKS) {
@@ -67,7 +67,7 @@ int main(void) {
             } else {
                 printf("Invalid task number.\n");
             }
-            getchar(); 
+            getchar();
         } else if (choice == 3) {
             printf("Goodbye! Thanks for staying organized.\n");
             break;

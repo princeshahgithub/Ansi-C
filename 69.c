@@ -51,5 +51,4 @@ int main(void) {
     return EXIT_SUCCESS;
 }
 
-/* End of file: 69.c - Exactly 60 lines of code */
 

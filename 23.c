@@ -1,10 +1,12 @@
+#include <stdio.h>
 
-// MCQ 4
-// If a is an integer variable, a = 5/2 ; will return a value
-// (1) 2.5
-// (2) 3
-// (3) 2
-// (4) 0
-
-
-// ANSWER : OPTION 3
+int main(void) {
+    printf("MCQ 4\n");
+    printf("If a is an integer variable, a = 5/2 ; will return a value\n");
+    printf("(1) 2.5\n");
+    printf("(2) 3\n");
+    printf("(3) 2\n");
+    printf("(4) 0\n");
+    printf("ANSWER : OPTION 3\n");
+    return 0;
+}

@@ -1,7 +1,5 @@
-// Example : Take two integers input, a and b : a>b,
-//and find the remainder when a is divided by b amd print the remainder.
 
-// (Divisor * Quotient + Remainder = Dividend)
+
 
 #include<stdio.h>
 
@@ -9,9 +7,15 @@ int main()
 {
     int a,b,q,r;
     printf("Enter the first number : ");
-    scanf("%d",&a);
+    if (scanf("%d", &a) != 1) {
+        printf("Invalid Input");
+        return 1;
+    }
     printf("Enter the second number : ");
-    scanf("%d",&b);
+    if (scanf("%d", &b) != 1 || b == 0) {
+        printf("Invalid Input");
+        return 1;
+    }
     q=a/b;
     printf("Quotient : %d\n",q);
 

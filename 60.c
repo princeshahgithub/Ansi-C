@@ -30,7 +30,7 @@ int main() {
     printf("1. View All Students\n");
     printf("2. Search Student by ID\n");
     printf("Enter choice (1-2): ");
-    
+
     if (scanf("%d", &choice) != 1) {
         printf("Invalid input.\n");
         return 1;
@@ -44,7 +44,10 @@ int main() {
         }
     } else if (choice == 2) {
         printf("Enter Student ID to find: ");
-        scanf("%d", &searchId);
+        if (scanf("%d", &searchId) != 1) {
+            printf("Invalid input.\n");
+            return 1;
+        }
         for (int i = 0; i < MAX_STUDENTS; i++) {
             if (database[i].id == searchId) {
                 displayStudent(database[i]);

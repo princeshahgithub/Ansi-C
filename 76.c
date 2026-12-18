@@ -37,11 +37,20 @@ int main() {
                 continue;
             }
             printf("Enter name: ");
-            scanf("%s", db[count].name);
+            if (scanf("%49s", db[count].name) != 1) {
+                printf("Invalid input. Exiting.\n");
+                break;
+            }
             printf("Enter ID: ");
-            scanf("%d", &db[count].id);
+            if (scanf("%d", &db[count].id) != 1) {
+                printf("Invalid input. Exiting.\n");
+                break;
+            }
             printf("Enter grade: ");
-            scanf("%f", &db[count].grade);
+            if (scanf("%f", &db[count].grade) != 1) {
+                printf("Invalid input. Exiting.\n");
+                break;
+            }
             count++;
             printf("Student added successfully.\n");
         } else if (choice == 2) {

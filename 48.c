@@ -1,4 +1,4 @@
-/* 48.c - Number Parity Analyzer */
+
 #include <stdio.h>
 #include <stdlib.h>
 

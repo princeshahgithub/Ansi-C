@@ -15,14 +15,19 @@ void printHeader() {
     printf("====================================\n");
 }
 
-void inputStudents(struct Student s[], int count) {
+int inputStudents(struct Student s[], int count) {
     for (int i = 0; i < count; i++) {
         s[i].id = i + 1;
         printf("Enter name for student %d: ", s[i].id);
-        scanf("%29s", s[i].name);
+        if (scanf("%29s", s[i].name) != 1) {
+            return 0;
+        }
         printf("Enter grade for student %d: ", s[i].id);
-        scanf("%f", &s[i].grade);
+        if (scanf("%f", &s[i].grade) != 1) {
+            return 0;
+        }
     }
+    return 1;
 }
 
 float calculateAverage(struct Student s[], int count) {
@@ -46,7 +51,10 @@ void displayReport(struct Student s[], int count) {
 int main() {
     struct Student classList[MAX_STUDENTS];
     printHeader();
-    inputStudents(classList, MAX_STUDENTS);
+    if (!inputStudents(classList, MAX_STUDENTS)) {
+        printf("Invalid input.\n");
+        return 1;
+    }
     displayReport(classList, MAX_STUDENTS);
     printf("====================================\n");
     printf("Program finished successfully.\n");

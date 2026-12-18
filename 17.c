@@ -1,4 +1,4 @@
-// predict the output
+
 
 #include <stdio.h>
 

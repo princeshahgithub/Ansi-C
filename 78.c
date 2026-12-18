@@ -21,7 +21,7 @@ int main() {
 
     printf("=== Student Grade Management ===\n\n");
 
-    // Input student details
+
     for (int i = 0; i < MAX_STUDENTS; i++) {
         printf("Enter name for student %d: ", i + 1);
         if (scanf("%49s", students[i].name) != 1) {
@@ -37,13 +37,13 @@ int main() {
         printf("\n");
     }
 
-    // Process and calculate total
+
     for (int i = 0; i < MAX_STUDENTS; i++) {
         total += students[i].grade;
     }
     average = total / MAX_STUDENTS;
 
-    // Output report card
+
     print_separator();
     printf("%-20s | %-10s\n", "Student Name", "Status");
     print_separator();

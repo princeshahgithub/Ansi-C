@@ -52,16 +52,16 @@ int main(void) {
     print_separator();
 
     for (int i = 0; i < MAX_STUDENTS; i++) {
-        printf("%-20s | %-6.1f | %-5c\n", 
-               students[i].name, 
-               students[i].score, 
+        printf("%-20s | %-6.1f | %-5c\n",
+               students[i].name,
+               students[i].score,
                students[i].grade);
     }
 
     print_separator();
     printf("Class Average: %.2f%%\n", class_average);
-    printf("Top Performer: %s (%.1f%%)\n", 
-           students[top_student_index].name, 
+    printf("Top Performer: %s (%.1f%%)\n",
+           students[top_student_index].name,
            students[top_student_index].score);
     print_separator();
 

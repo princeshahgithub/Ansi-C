@@ -32,7 +32,7 @@ int process_data(DataRecord *record, int id, const char *name, double val) {
 
 int main(int argc, char *argv[]) {
     DataRecord *my_record = malloc(sizeof(DataRecord));
-    
+
     if (my_record == NULL) {
         fprintf(stderr, "Memory allocation failed.\n");
         return EXIT_FAILURE;

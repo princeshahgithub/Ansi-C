@@ -1,6 +1,7 @@
+#define _POSIX_C_SOURCE 200809L
 #include <stdio.h>
 #include <math.h>
-#include <unistd.h>
+#include <time.h>
 
 double note_to_freq(int semitone) {
     return 261.63 * pow(2.0, semitone / 12.0);
@@ -26,7 +27,8 @@ int main(void) {
         print_fingering(mask);
         printf("\n");
         fflush(stdout);
-        usleep(120000);
+        struct timespec delay = {0, 120000000};
+        nanosleep(&delay, NULL);
     }
 
     return 0;

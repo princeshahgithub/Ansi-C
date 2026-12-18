@@ -1,4 +1,4 @@
-// THE BASIC CODE FOR PRINTING SOMETHING 
+
 
 
 #include <stdio.h>

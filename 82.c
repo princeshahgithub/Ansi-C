@@ -21,7 +21,7 @@ void calculate_average(Student *s) {
 }
 
 void print_student_info(const Student *s) {
-    printf("ID: %04d | Name: %-15s | Avg: %.2f | Status: ", 
+    printf("ID: %04d | Name: %-15s | Avg: %.2f | Status: ",
            s->id, s->name, s->average);
     if (s->average >= PASSING_GRADE) {
         printf("PASSED\n");
@@ -39,19 +39,19 @@ int main() {
         return 1;
     }
 
-    strcpy(classroom[0].name, "Alice Smith");
+    snprintf(classroom[0].name, sizeof(classroom[0].name), "%s", "Alice Smith");
     classroom[0].id = 101;
     classroom[0].grades[0] = 85.5;
     classroom[0].grades[1] = 90.0;
     classroom[0].grades[2] = 78.0;
 
-    strcpy(classroom[1].name, "Bob Jones");
+    snprintf(classroom[1].name, sizeof(classroom[1].name), "%s", "Bob Jones");
     classroom[1].id = 102;
     classroom[1].grades[0] = 55.0;
     classroom[1].grades[1] = 48.5;
     classroom[1].grades[2] = 62.0;
 
-    strcpy(classroom[2].name, "Charlie Brown");
+    snprintf(classroom[2].name, sizeof(classroom[2].name), "%s", "Charlie Brown");
     classroom[2].id = 103;
     classroom[2].grades[0] = 92.0;
     classroom[2].grades[1] = 88.0;
