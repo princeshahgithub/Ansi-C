@@ -1,13 +1,15 @@
 
-// Ques: Take positive integer input and tell if it
-// is even or odd
 
-#include <stdio.h> 
+
+#include <stdio.h>
 int main()
 {
     int n;
     printf("Enter a positive integer: ");
-    scanf("%d", &n);
+    if (scanf("%d", &n) != 1) {
+        printf("Invalid input.\n");
+        return 1;
+    }
     if (n % 2 == 0)
     {
         printf("%d is even.", n);
@@ -17,5 +19,5 @@ int main()
         printf("%d is odd.", n);
     }
     return 0;
- 
+
 }

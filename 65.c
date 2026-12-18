@@ -11,8 +11,12 @@ void playGame() {
     do {
         printf("Enter your guess: ");
         if (scanf("%d", &guess) != 1) {
+            if (feof(stdin)) {
+                return;
+            }
             printf("Invalid input! Please enter a number.\n");
-            while (getchar() != '\n');
+            for (int ch; (ch = getchar()) != '\n' && ch != EOF; ) {
+            }
             continue;
         }
 
@@ -45,6 +49,9 @@ int main() {
     while (1) {
         showMenu();
         if (scanf("%d", &choice) != 1) {
+            if (feof(stdin)) {
+                break;
+            }
             printf("Invalid choice. Exiting.\n");
             break;
         }

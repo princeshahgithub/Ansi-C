@@ -20,7 +20,10 @@ void add_task(Task tasks[], int *count) {
     }
     tasks[*count].id = *count + 1;
     printf("Enter task title: ");
-    scanf(" %49[^\n]", tasks[*count].title);
+    if (scanf(" %49[^\n]", tasks[*count].title) != 1) {
+        printf("Invalid input.\n");
+        return;
+    }
     tasks[*count].completed = false;
     (*count)++;
 }

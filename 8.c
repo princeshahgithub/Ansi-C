@@ -1,4 +1,4 @@
-// WAP TO DISPLAY AREA OF CIRCLE
+
 
 
 #include <stdio.h>

@@ -1,4 +1,4 @@
-// Heirarchy  [FROM LEFT TO RIGHT]
+
 
 
 #include<stdio.h>

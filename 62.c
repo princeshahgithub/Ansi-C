@@ -29,7 +29,7 @@ void count_characters(const char *str, int *v, int *c, int *d) {
         char ch = tolower((unsigned char)*str);
 
         if (ch >= 'a' && ch <= 'z') {
-            if (ch == 'a' || ch == 'e' || ch == 'i' || 
+            if (ch == 'a' || ch == 'e' || ch == 'i' ||
                 ch == 'o' || ch == 'u') {
                 (*v)++;
             } else {
@@ -43,13 +43,4 @@ void count_characters(const char *str, int *v, int *c, int *d) {
     }
 }
 
-/*
- * File: 62.c
- * Total line budget verification:
- * Lines 1-5:  Includes, prototype, blank, main start.
- * Lines 6-15: Main local variables and user input logic.
- * Lines 16-25: Main output formatting and termination.
- * Lines 26-45: Function definition, loops, logic splits.
- * Lines 46-62: Remaining structure and trailing padding blocks.
- */
 

@@ -29,9 +29,9 @@ void show_tasks(const TodoList *list) {
     }
     printf("\nYour Current Tasks:\n");
     for (int i = 0; i < list->count; i++) {
-        printf("[%c] %d. %s\n", 
-               list->tasks[i].completed ? 'X' : ' ', 
-               i + 1, 
+        printf("[%c] %d. %s\n",
+               list->tasks[i].completed ? 'X' : ' ',
+               i + 1,
                list->tasks[i].description);
     }
 }
@@ -42,8 +42,10 @@ void add_task(TodoList *list) {
         return;
     }
     printf("\nEnter task description: ");
-    getchar(); 
-    fgets(list->tasks[list->count].description, TASK_LEN, stdin);
+    getchar();
+    if (fgets(list->tasks[list->count].description, TASK_LEN, stdin) == NULL) {
+        return;
+    }
     list->tasks[list->count].description[strcspn(list->tasks[list->count].description, "\n")] = 0;
     list->tasks[list->count].completed = 0;
     list->count++;
@@ -76,7 +78,7 @@ int main(void) {
         printf("3. Complete a Task\n");
         printf("4. Exit Application\n");
         printf("Enter your choice (1-4): ");
-        
+
         if (scanf("%d", &choice) != 1) {
             printf("Invalid input. Exiting program.\n");
             break;

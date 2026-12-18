@@ -2,21 +2,21 @@
 #include <stdlib.h>
 #include <string.h>
 
-// Line 5: Define a basic structure for student data
+
 struct Student {
     int id;
     char name[50];
     float gpa;
 };
 
-// Line 11: Function to print student details
+
 void printStudent(struct Student s) {
     printf("ID: %d\n", s.id);
     printf("Name: %s\n", s.name);
     printf("GPA: %.2f\n", s.gpa);
 }
 
-// Line 18: Function to check passing status
+
 int isPassing(float gpa) {
     if (gpa >= 2.0) {
         return 1;
@@ -25,36 +25,36 @@ int isPassing(float gpa) {
     }
 }
 
-// Line 27: Main function starts here
+
 int main() {
     printf("--- Welcome to the 84-Line C Program ---\n");
 
-    // Line 30: Initialize array of structures
+
     struct Student classroom[3];
 
-    // Line 33: Populate student 1
+
     classroom[0].id = 101;
-    strcpy(classroom[0].name, "Alice");
+    snprintf(classroom[0].name, sizeof(classroom[0].name), "%s", "Alice");
     classroom[0].gpa = 3.8;
 
-    // Line 38: Populate student 2
+
     classroom[1].id = 102;
-    strcpy(classroom[1].name, "Bob");
+    snprintf(classroom[1].name, sizeof(classroom[1].name), "%s", "Bob");
     classroom[1].gpa = 1.7;
 
-    // Line 43: Populate student 3
+
     classroom[2].id = 103;
-    strcpy(classroom[2].name, "Charlie");
+    snprintf(classroom[2].name, sizeof(classroom[2].name), "%s", "Charlie");
     classroom[2].gpa = 3.2;
 
-    // Line 48: Dynamic memory allocation practice
+
     int *dynamicArray = (int *)malloc(5 * sizeof(int));
     if (dynamicArray == NULL) {
         printf("Memory allocation failed!\n");
         return 1;
     }
 
-    // Line 55: Loop to populate dynamic memory array
+
     for (int i = 0; i < 5; i++) {
         dynamicArray[i] = (i + 1) * 10;
     }
@@ -65,7 +65,7 @@ int main() {
     }
     printf("\n\n");
 
-    // Line 66: Display all student details and pass status
+
     printf("Student Records:\n");
     for (int i = 0; i < 3; i++) {
         printStudent(classroom[i]);
@@ -77,7 +77,7 @@ int main() {
         printf("--------------------\n");
     }
 
-    // Line 78: Clean up dynamically allocated memory
+
     free(dynamicArray);
 
     printf("Program finished successfully.\n");

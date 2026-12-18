@@ -1,17 +1,23 @@
+#define _POSIX_C_SOURCE 200809L
 #include <stdio.h>
 #include <stdlib.h>
-#include <conio.h>
-#include <windows.h>
+#include <termios.h>
+#include <time.h>
+#include <unistd.h>
 
 #define W 20
 #define H 20
 
-int gOver, score;
-int x, y, fX, fY;
-int tX[100], tY[100], nT;
-enum eDir { STOP = 0, L, R, U, D } dir;
+int gOver;
+int x, y, fX, fY, score;
+int tX[100], tY[100];
+int nT;
+enum eDirection { STOP = 0, L, R, U, D };
+enum eDirection dir;
+static struct termios original_termios;
+static int terminal_ready = 0;
 
-void Setup() {
+void Setup(void) {
     gOver = 0;
     dir = STOP;
     x = W / 2;
@@ -22,9 +28,8 @@ void Setup() {
     nT = 0;
 }
 
-void Draw() {
-    COORD c = {0, 0};
-    SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), c);
+void Draw(void) {
+    printf("\033[H");
     for (int i = 0; i < W + 2; i++) printf("#");
     printf("\n");
     for (int i = 0; i < H; i++) {
@@ -33,14 +38,14 @@ void Draw() {
             if (i == y && j == x) printf("O");
             else if (i == fY && j == fX) printf("F");
             else {
-                int p = 0;
+                int print = 0;
                 for (int k = 0; k < nT; k++) {
                     if (tX[k] == j && tY[k] == i) {
                         printf("o");
-                        p = 1;
+                        print = 1;
                     }
                 }
-                if (!p) printf(" ");
+                if (!print) printf(" ");
             }
             if (j == W - 1) printf("#");
         }
@@ -48,27 +53,35 @@ void Draw() {
     }
     for (int i = 0; i < W + 2; i++) printf("#");
     printf("\nScore: %d\n", score);
+    fflush(stdout);
 }
 
-void Input() {
-    if (_kbhit()) {
-        switch (_getch()) {
-            case 'a': if(dir != R) dir = L; break;
-            case 'd': if(dir != L) dir = R; break;
-            case 'w': if(dir != D) dir = U; break;
-            case 's': if(dir != U) dir = D; break;
+void Input(void) {
+    char key;
+    ssize_t got = read(STDIN_FILENO, &key, 1);
+    if (got == 1) {
+        switch (key) {
+            case 'a': if (dir != R) dir = L; break;
+            case 'd': if (dir != L) dir = R; break;
+            case 'w': if (dir != D) dir = U; break;
+            case 's': if (dir != U) dir = D; break;
             case 'x': gOver = 1; break;
+            default: break;
         }
     }
 }
 
-void Logic() {
-    int pX = tX[0], pY = tY[0], p2X, p2Y;
-    tX[0] = x; tY[0] = y;
+void Logic(void) {
+    int prevX = tX[0], prevY = tY[0], prev2X, prev2Y;
+    tX[0] = x;
+    tY[0] = y;
     for (int i = 1; i < nT; i++) {
-        p2X = tX[i]; p2Y = tY[i];
-        tX[i] = pX; tY[i] = pY;
-        pX = p2X; pY = p2Y;
+        prev2X = tX[i];
+        prev2Y = tY[i];
+        tX[i] = prevX;
+        tY[i] = prevY;
+        prevX = prev2X;
+        prevY = prev2Y;
     }
     switch (dir) {
         case L: x--; break;
@@ -77,25 +90,58 @@ void Logic() {
         case D: y++; break;
         default: break;
     }
-    if (x >= W) x = 0; else if (x < 0) x = W - 1;
-    if (y >= H) y = 0; else if (y < 0) y = H - 1;
-    for (int i = 0; i < nT; i++)
+    if (x >= W) x = 0;
+    else if (x < 0) x = W - 1;
+    if (y >= H) y = 0;
+    else if (y < 0) y = H - 1;
+    for (int i = 0; i < nT; i++) {
         if (tX[i] == x && tY[i] == y) gOver = 1;
+    }
     if (x == fX && y == fY) {
         score += 10;
         fX = rand() % W;
         fY = rand() % H;
-        nT++;
+        if (nT < 100) nT++;
     }
 }
 
-int main() {
+static int enable_raw_terminal(void) {
+    struct termios raw;
+    if (!isatty(STDIN_FILENO)) return 0;
+    if (tcgetattr(STDIN_FILENO, &original_termios) != 0) return 0;
+    raw = original_termios;
+    raw.c_lflag &= ~(ICANON | ECHO);
+    raw.c_cc[VMIN] = 0;
+    raw.c_cc[VTIME] = 0;
+    if (tcsetattr(STDIN_FILENO, TCSANOW, &raw) != 0) return 0;
+    terminal_ready = 1;
+    return 1;
+}
+
+static void restore_terminal(void) {
+    if (terminal_ready) {
+        tcsetattr(STDIN_FILENO, TCSANOW, &original_termios);
+        terminal_ready = 0;
+    }
+}
+
+int main(void) {
+    struct timespec delay = {0, 40000000};
+    srand((unsigned int)time(NULL));
     Setup();
+    if (!enable_raw_terminal()) {
+        printf("Snake needs an interactive terminal. Controls: w a s d to move, x to quit.\n");
+        Draw();
+        return 0;
+    }
+    printf("\033[2J");
     while (!gOver) {
         Draw();
         Input();
         Logic();
-        Sleep(40);
+        nanosleep(&delay, NULL);
     }
+    restore_terminal();
+    printf("\nGame Over! Score: %d\n", score);
     return 0;
 }

@@ -44,7 +44,11 @@ int main() {
         printf("3. Exit\n");
         printf("Enter your choice: ");
         if (scanf("%d", &choice) != 1) {
-            while (getchar() != '\n');
+            if (feof(stdin)) {
+                break;
+            }
+            for (int ch; (ch = getchar()) != '\n' && ch != EOF; ) {
+            }
             continue;
         }
         if (choice == 1) {

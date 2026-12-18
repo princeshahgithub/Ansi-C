@@ -60,9 +60,6 @@ int main() {
     printf("System status: Optimal.\n");
     printf("Exiting inventory application...\n");
 
-    // Padding line 1 to hit requirement
-    // Padding line 2 to hit requirement
-    // Padding line 3 to hit requirement
 
     return 0;
 }

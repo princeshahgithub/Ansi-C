@@ -1,3 +1,4 @@
+#define _POSIX_C_SOURCE 200809L
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -24,18 +25,18 @@ int main() {
     char grid[HEIGHT][WIDTH];
     struct Stream streams[40];
     int i, x, y, frame;
-    
+
     srand((unsigned int)time(NULL));
-    
+
     for (i = 0; i < 40; i++) {
         init_stream(&streams[i]);
     }
-    
+
     printf("\033[2J");
-    
+
     for (frame = 0; frame < 300; frame++) {
         memset(grid, ' ', sizeof(grid));
-        
+
         for (i = 0; i < 40; i++) {
             for (int j = 0; j < streams[i].length; j++) {
                 int curr_y = streams[i].y - j;
@@ -47,13 +48,13 @@ int main() {
                     }
                 }
             }
-            
+
             streams[i].y += streams[i].speed;
             if (streams[i].y - streams[i].length >= HEIGHT) {
                 init_stream(&streams[i]);
             }
         }
-        
+
         printf("\033[H");
         for (y = 0; y < HEIGHT; y++) {
             for (x = 0; x < WIDTH; x++) {
@@ -65,13 +66,13 @@ int main() {
             }
             printf("\n");
         }
-        
+
         struct timespec ts;
         ts.tv_sec = 0;
         ts.tv_nsec = 60000000;
         nanosleep(&ts, NULL);
     }
-    
+
     printf("\033[0m\033[2J");
     return 0;
 }

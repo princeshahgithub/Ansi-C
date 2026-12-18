@@ -10,7 +10,9 @@ void display_info() {
 int ask_question(const char *question) {
     char response[10];
     printf("%s (yes/no): ", question);
-    scanf("%9s", response);
+    if (scanf("%9s", response) != 1) {
+        return 0;
+    }
     if (strcmp(response, "yes") == 0 || strcmp(response, "YES") == 0) {
         return 1;
     }

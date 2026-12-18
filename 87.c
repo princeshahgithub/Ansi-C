@@ -28,7 +28,9 @@ void addTask(struct TaskList *list) {
     }
     printf("\nEnter task description: ");
     getchar();
-    fgets(list->tasks[list->count], TASK_LEN, stdin);
+    if (fgets(list->tasks[list->count], TASK_LEN, stdin) == NULL) {
+        return;
+    }
     size_t len = strlen(list->tasks[list->count]);
     if (len > 0 && list->tasks[list->count][len - 1] == '\n') {
         list->tasks[list->count][len - 1] = '\0';
@@ -50,7 +52,7 @@ void removeTask(struct TaskList *list) {
         return;
     }
     for (int i = index - 1; i < list->count - 1; i++) {
-        strcpy(list->tasks[i], list->tasks[i + 1]);
+        memmove(list->tasks[i], list->tasks[i + 1], strlen(list->tasks[i + 1]) + 1);
     }
     list->count--;
     printf("Task removed successfully!\n");

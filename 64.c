@@ -22,17 +22,17 @@ int generate_id(void) {
 
 void display_item(const Item *item) {
     if (item == NULL) return;
-    printf("ID: %d | Name: %s | Price: $%.2f\n", 
+    printf("ID: %d | Name: %s | Price: $%.2f\n",
            item->id, item->name, item->price);
 }
 
 int main(void) {
     Item inventory[MAX_ITEMS];
     int item_count = 0;
-    
+
     srand((unsigned int)time(NULL));
     print_header("Inventory System Initialized");
-    
+
     const char *sample_names[] = {"Laptop", "Phone", "Tablet", "Watch"};
     double sample_prices[] = {999.99, 699.49, 399.99, 199.95};
     int sample_count = 4;
@@ -47,7 +47,7 @@ int main(void) {
 
     print_header("Current Stock");
     double total_value = 0.0;
-    
+
     for (int i = 0; i < item_count; i++) {
         display_item(&inventory[i]);
         total_value += inventory[i].price;

@@ -16,10 +16,14 @@ void play_game(void) {
 
     while (attempts < max_attempts) {
         printf("\nAttempt %d/%d. Enter your guess: ", attempts + 1, max_attempts);
-        
+
         if (scanf("%d", &player_guess) != 1) {
+            if (feof(stdin)) {
+                return;
+            }
             printf("Invalid input! Please enter an integer.\n");
-            while (getchar() != '\n'); 
+            for (int ch; (ch = getchar()) != '\n' && ch != EOF; ) {
+            }
             continue;
         }
 
@@ -55,6 +59,9 @@ int main(void) {
         printf("Enter your choice: ");
 
         if (scanf("%d", &choice) != 1) {
+            if (feof(stdin)) {
+                break;
+            }
             printf("Invalid choice. Exiting program.\n");
             break;
         }

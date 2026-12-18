@@ -24,8 +24,10 @@ void addTask(Task list[], int *count) {
         return;
     }
     printf("\nEnter task description: ");
-    getchar(); // Clear buffer
-    fgets(list[*count].description, TASK_LEN, stdin);
+    getchar();
+    if (fgets(list[*count].description, TASK_LEN, stdin) == NULL) {
+        return;
+    }
     list[*count].description[strcspn(list[*count].description, "\n")] = 0;
     list[*count].completed = 0;
     (*count)++;
@@ -39,8 +41,8 @@ void viewTasks(Task list[], int count) {
     }
     printf("\n--- YOUR TASKS ---\n");
     for (int i = 0; i < count; i++) {
-        printf("%d. [%s] %s\n", i + 1, 
-               list[i].completed ? "X" : " ", 
+        printf("%d. [%s] %s\n", i + 1,
+               list[i].completed ? "X" : " ",
                list[i].description);
     }
 }

@@ -32,8 +32,13 @@ int main() {
                     break;
                 }
                 printf("Enter ID, Name, GPA: ");
-                scanf("%d %s %f", &db[count].id, db[count].name, &db[count].gpa);
-                count++;
+                if (scanf("%d %49s %f", &db[count].id, db[count].name, &db[count].gpa) == 3) {
+                    count++;
+                } else {
+                    printf("Invalid input.\n");
+                    for (int ch; (ch = getchar()) != '\n' && ch != EOF; ) {
+                    }
+                }
                 break;
             case 2:
                 printf("\nID\tName\tGPA\n---------------------\n");
@@ -42,7 +47,10 @@ int main() {
                 break;
             case 3:
                 printf("Enter ID to search: ");
-                scanf("%d", &searchId);
+                if (scanf("%d", &searchId) != 1) {
+                    printf("Invalid input.\n");
+                    break;
+                }
                 found = 0;
                 for (int i = 0; i < count; i++) {
                     if (db[i].id == searchId) {

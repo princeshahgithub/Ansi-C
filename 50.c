@@ -37,8 +37,9 @@ int main(void) {
             tasks[count].id = count + 1;
             tasks[count].completed = 0;
             printf("Enter single-word title: ");
-            scanf("%49s", tasks[count].title);
-            count++;
+            if (scanf("%49s", tasks[count].title) == 1) {
+                count++;
+            }
         } else if (choice == 2) {
             view_tasks(tasks, count);
         } else if (choice == 3 && count > 0) {

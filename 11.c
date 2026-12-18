@@ -1,4 +1,4 @@
-// SIMPLE INTEREST CALCUALTION
+
 
 #include<stdio.h>
 
