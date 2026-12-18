@@ -1,4 +1,3 @@
-// #45
 #include <stdio.h>
 
 void print_banner(void) {
