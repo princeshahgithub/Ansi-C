@@ -1,4 +1,3 @@
-// #97
 #include <stdio.h>
 #include <stdbool.h>
 

@@ -1,4 +1,3 @@
-// #38
 #include <stdio.h>
 
 int main() {
